@@ -136,7 +136,9 @@ d=input()
 print(n)
 print(d)
 ------------------------------------------------------------------------------------------
-14.Shopping Bill Calculator
+DAY 02
+------
+1.Shopping Bill Calculator
 A customer buys two products. Get their prices as input and print the total bill, the higher price, and the lower price
 
 p1=int(input())
@@ -146,7 +148,7 @@ print("the total price is:",total)
 print("the greater value is:",max(p1,p2))
 print("the lowest value is:",min(p1,p2))
 ------------------------------------------------------------------------------------------
-15.Student Mark Percentage
+2.Student Mark Percentage
 Get the marks obtained and total marks from the user. Calculate the percentage and print it with exactly two decimal places
 
 s1=float(input())
@@ -160,7 +162,7 @@ print("the total mark is :",total)
 percentage=(total/full_mark)*100
 print(f"{percentage:.2f}")
 ------------------------------------------------------------------------------------------
-16.Room Flooring Calculator
+3.Room Flooring Calculator
 Get the length and width of a room as decimal values. Calculate the area and perimeter, displaying both with two decimal places.
 
 l=float(input())
@@ -170,13 +172,13 @@ perimeter=2*(l+w)
 print(f"{area:.2f}")
 print(f"{perimeter:.2f}")
 ------------------------------------------------------------------------------------------
-17.Delivery Distance Calculator
+4.Delivery Distance Calculator
 A delivery app records a distance as a decimal number. Get the distance and display the whole-number distance by removing the decimal part without rounding
 
 distance=float(input())
 print(f"{distance:.0f}")
 ------------------------------------------------------------------------------------------
-18.Packaging Calculator
+5.Packaging Calculator
 A warehouse needs to pack items into boxes that hold a fixed number of items. Get the total number of items and the capacity of one box. Find the minimum number of boxes required
 items = int(input())
 capacity = int(input())
