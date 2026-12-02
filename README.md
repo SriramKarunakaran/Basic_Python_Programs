@@ -1,6 +1,6 @@
 DAY 01:
 ------
-1. Write a program that reads one value of each type from the user in the following order
+1. Write a program that reads one value of each type from the user in the following order.
 
 i=int(input())
 f=float(input())
