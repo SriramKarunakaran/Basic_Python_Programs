@@ -170,7 +170,7 @@ perimeter=2*(l+w)
 print(f"{area:.2f}")
 print(f"{perimeter:.2f}")
 ------------------------------------------------------------------------------------------
-17. Delivery Distance Calculator
+17.Delivery Distance Calculator
 A delivery app records a distance as a decimal number. Get the distance and display the whole-number distance by removing the decimal part without rounding
 
 distance=float(input())
