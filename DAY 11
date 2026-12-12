@@ -1,0 +1,88 @@
+01.Prime Check
+Read two integers and determine whether each is prime. A prime number is an integer greater than 1 whose only positive divisors are 1 and itself. Treat numbers less than or equal to 1 as not prime. Write a function to perform the check for each number, then print yes or no for each result, in the same order as the input.
+
+def prime(n) :
+  count=0
+  for i in range(1,n+1):
+    if n % i == 0 :
+      count+=1 
+  if count==2:
+    print("yes")
+  else :
+    print("no")
+    num1,num2=map(int,input().split())
+prime(num1)
+prime(num2)
+------------------------------------------------------------------------------------------
+02.Twisted Prime
+Given a positive integer N, determine whether it is a Twisted Prime Number. A number is twisted prime if both the original number and the number formed by reversing its digits are prime. Treat the reversed digits as an ordinary integer, so leading zeroes are ignored.
+Print YES if N is twisted prime; otherwise, print NO.
+
+def prime(n) :
+  count=0
+  for i in range(1,n+1):
+    if n % i == 0 :
+      count+=1
+      
+  if count==2:
+    return True
+  else :
+    return False
+    
+
+def reverse(n):
+  rev=0
+  while n>0 :
+    last=n%10
+    rev = rev * 10 + last 
+    n=n//10
+  return rev
+n = int(input())
+if prime(n) and prime(reverse(n)):
+  print("YES")
+else :
+  print("NO")
+------------------------------------------------------------------------------------------
+03.Even Digit Counter
+Read three integers and count how many even digits appear in each one. Create a function that takes an integer and returns its even-digit count. Ignore a negative sign; count 0 as one even digit. Print the three counts in the same order as the input, separated by spaces.
+
+------------------------------------------------------------------------------------------
+04.Armstrong Number
+Given a non-negative integer, determine whether it is an Armstrong number. An Armstrong number is equal to the sum of each of its digits raised to the power of the number of digits.
+For example, 153 has 3 digits and 1³ + 5³ + 3³ = 153, so it is an Armstrong number.
+
+------------------------------------------------------------------------------------------
+05.Palindrome Prime
+Given an integer N, determine whether it is both a prime number and a palindrome. A palindrome reads the same forward and backward. A prime number is greater than 1 and has exactly two positive divisors.
+Print YES if N is both prime and a palindrome; otherwise, print NO.
+
+------------------------------------------------------------------------------------------
+06.Disarium Number
+Given a positive integer N, determine whether it is a Disarium number. Starting from the leftmost digit, raise each digit to its position (beginning at 1) and add the results. The number is Disarium if this sum equals N.
+
+------------------------------------------------------------------------------------------
+07.Student Details
+Create a Python class named Student with a method get_details() to read a student's name, roll number, and department, and a method display_details() to display those details.
+Create two Student objects. Read and display the details for each student separately.
+
+------------------------------------------------------------------------------------------
+08.Employee Salary
+Create a Python program with a class named Employee.
+Each employee should have a get_details() method to read their name, employee ID, and basic salary; a calculate_salary() method to calculate HRA, DA, and final salary; and a display_details() method to display the employee information and calculated amounts.
+Calculate the amounts using:
+HRA = Basic Salary × 10 / 100
+DA = Basic Salary × 5 / 100
+Final Salary = Basic Salary + HRA + DA
+Create two Employee objects and display their details separately. Print amounts without unnecessary trailing decimal zeros.
+
+------------------------------------------------------------------------------------------
+09.Bank Accounts
+Create a Python class named BankAccount to manage bank accounts.
+The class must provide:
+get_details() to set the account holder’s name and initial balance.
+deposit(amount) to add an amount to the balance. Deposits must be greater than zero.
+withdraw(amount) to subtract an amount only when it is greater than zero and sufficient funds are available. If funds are insufficient, display Insufficient Balance and leave the balance unchanged.
+display_balance() to display the current balance.
+Create two separate account objects and process each account’s deposit and withdrawal independently. For this problem, assume the deposit and withdrawal amounts provided in the input are greater than zero.
+
+------------------------------------------------------------------------------------------
