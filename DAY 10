@@ -1,0 +1,148 @@
+01.Set Operations
+Read two collections of integers and treat each as a set, ignoring duplicate values. Compute their union, intersection, difference (first set minus second set), and symmetric difference (values present in exactly one set).
+
+s1=int(input())
+f=set(map(int,input().split()))
+s2=int(input())
+f1=set(map(int,input().split()))
+print("Union:",*f|f1)
+print("Intersection:",*f&f1)
+print("Difference (A - B):",*f-f1)
+print("Symmetric difference:",*f.symmetric_difference(f1))
+------------------------------------------------------------------------------------------
+02.Set Methods
+Create a set from five distinct integers, then use add(), remove(), discard(), and pop() in that order.
+
+s=set(map(int,input().split()))
+a=int(input())
+r=int(input())
+rd=int(input())
+s.add(a)
+s.remove(r)
+s.discard(rd)
+print(*sorted(s))
+s.pop()
+print(len(s))
+------------------------------------------------------------------------------------------
+03.Unique Numbers
+Given a list of integers, remove duplicate values and display the unique values in ascending order, enclosed in braces and separated by commas. If the list is empty, display {}.
+
+n=int(input())
+if n!=0:
+  l=list(map(int,input().split()))
+  a=set((l))
+  print("{", end="")
+  print(*sorted(a), sep=", ", end="")
+  print("}")
+else:
+  print("{}")
+------------------------------------------------------------------------------------------
+04.Common Elements
+Two classes each provide a list of student IDs. Find the IDs that appear in both lists, treating each list as a set. Print the common IDs in ascending order, enclosed in curly braces and separated by commas. If there are no common IDs, print {}.
+
+n=int(input())
+a=set(map(int,input().split()))
+m=int(input())
+b=set(map(int,input().split()))
+c=sorted(a&b)
+print("{",end="")
+for i in range(len(c)):
+    print(c[i],end="")
+    if i!=len(c)-1:
+        print(", ",end="")
+print("}")
+------------------------------------------------------------------------------------------
+05.Value Frequencies
+Given a list of integers, count how many times each distinct value appears. Print the values in ascending order, each followed by its frequency.
+
+size=int(input())
+if size!=0 :
+  li=list(map(int,input().split()))
+  dic={}
+  for i in li :
+    if i not in dic :
+      dic[i]=1 
+    else :
+      dic[i]=dic[i]+1
+      
+  li=sorted(dic)
+  for i in li :
+    print(i,dic[i])
+else :
+  print("")
+------------------------------------------------------------------------------------------
+06.Character Frequency
+Given a line of text, count how many times each character appears. Ignore spaces, but count all other characters, including punctuation. Treat uppercase and lowercase letters as different characters. Print each character and its frequency on a separate line, in the order each character first appears.
+
+s = input()
+freq = {}
+for ch in s:
+    if ch != ' ':
+        if ch in freq:
+            freq[ch] += 1
+        else:
+            freq[ch] = 1
+for ch in freq:
+    print(ch, freq[ch])
+------------------------------------------------------------------------------------------
+07.Course Exclusives
+Two courses have separate lists of enrolled students. Find the students enrolled in exactly one of the two courses (the symmetric difference of the lists).
+
+n = int(input())
+a = set(map(int, input().split()))
+m = int(input())
+b = set(map(int, input().split()))
+c = sorted(a^b) 
+if len(c) == 0:
+    print("{}")
+else:
+  print("{", end="")
+  print(*c, sep=", ", end="")
+  print("}")
+------------------------------------------------------------------------------------------
+08.Missing Rolls
+A class has student roll numbers from 1 to N. Some students attended class, and their roll numbers are given. Find the roll numbers of the students who were absent.
+Use a set to determine which roll numbers from 1 through N are missing. Print the missing roll numbers in ascending order, enclosed in braces and separated by commas. If no roll numbers are missing, print {}.
+
+n = int(input())
+rolls = set(map(int, input().split()))
+
+missing = set()
+
+for i in range(1, n + 1):
+    if i not in rolls:
+        missing.add(i)
+
+print("{" + ", ".join(map(str, sorted(missing))) + "}")
+------------------------------------------------------------------------------------------
+09.Grade Classification
+Read the number of students, followed by each student's name and mark. Store the marks in a dictionary, then classify names into two sets: Passed for marks of 50 or above, and Failed for marks below 50.
+Print both sets on separate lines. To make the output deterministic, list names alphabetically and enclose each name in single quotes. Print an empty set as {}.
+
+n = int(input())
+marks = {}
+for i in range(n):
+    name, mark = input().split()
+    marks[name] = int(mark)
+passed = set()
+failed = set()
+for name in marks:
+    if marks[name] >= 50:
+        passed.add(name)
+    else:
+        failed.add(name)
+print("Passed: {" + ", ".join("'" + name + "'" for name in sorted(passed)) + "}")
+print("Failed: {" + ", ".join("'" + name + "'" for name in sorted(failed)) + "}")
+------------------------------------------------------------------------------------------
+10.Unique Employees
+Given a dictionary containing employee IDs as keys and employee names as values, find the unique names and display them as a set.
+
+n = int(input())
+employees = {}
+for i in range(n):
+    emp_id, name = input().split()
+    employees[emp_id] = name
+unique_names = set(employees.values())
+print(unique_names)
+
+------------------------------------------------------------------------------------------
