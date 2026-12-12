@@ -85,3 +85,133 @@ if count >= 8 and upper and lower and special:
 else:
     print("Invalid Password")
 ------------------------------------------------------------------------------------------
+ONE COMPAILER PROBLEMS:
+01.Word Count
+Read a sentence and count its words without using split().
+A word is a maximal sequence of non-whitespace characters. Spaces and tabs separate words; punctuation attached to a word does not count as a separate word. Leading, trailing, or repeated whitespace does not affect the count. An empty or whitespace-only line contains zero words.
+
+sen=input()
+count=0
+ind_word=False
+for ch in sen:
+  if ch!=" " and ch!='\t':
+    if ind_word==False:
+      count+=1
+      ind_word=True
+  else:
+    ind_word=False
+    
+print(count)
+------------------------------------------------------------------------------------------
+02.Text Search
+Write a program that reads a paragraph and a search word, then reports whether the word occurs in the paragraph and how many times it appears.
+A match is a whole word: it must not be part of a longer sequence of letters or digits. Matching is case-insensitive, and punctuation separates words.
+
+s = input().lower()
+w = input().lower()
+
+a = list(s.split())
+c = 0
+h=False
+for i in a:
+  if w==i:
+    h=True
+    c+=1
+if h==True:
+  print("Found: Yes")
+  print("Occurrences:",c)
+else:
+  print("Found: No")
+  print("Occurrences: 0")
+------------------------------------------------------------------------------------------
+03.Anagram Check
+Given two strings, determine whether they are anagrams of each other. Two strings are anagrams if one can be rearranged to form the other, meaning each letter occurs the same number of times in both strings.
+The strings contain only lowercase English letters.
+
+s1=input()
+s2=input()
+if sorted(s1)==sorted(s2):
+  print("YES")
+else:
+  print("NO")
+------------------------------------------------------------------------------------------
+04.Remove Duplicates
+Read a string and print each character exactly once, keeping only its first occurrence. The characters are case-sensitive.
+
+string=input()
+res=""
+for ch in string:
+  if ch not in res:
+    res=res+ch
+print(res)
+------------------------------------------------------------------------------------------
+05.Message Masking
+Given a non-negative integer, display only its last four digits. Replace every preceding digit with *. If the number has four or fewer digits, display it unchanged.
+
+s = input()
+if len(s) > 4:
+  print("*" * (len(s) - 4) + s[-4:])
+else:
+  print(s)
+------------------------------------------------------------------------------------------
+06.Extract Initials
+Read a person's full name and print the first character of each word in uppercase, with the initials separated by dots. Do not print a dot at the end.
+
+s = input()
+words = s.split()
+for i in words:
+  print(i[0].upper(), end="")
+  if i != words[-1]:
+    print(".", end="")
+------------------------------------------------------------------------------------------
+07.Word Reversal
+Read a sentence and reverse the characters in each word while keeping the words in their original order.
+
+sen=input()
+list=sen.split()
+for word in list:
+  print(word[::-1],end=" ")
+------------------------------------------------------------------------------------------
+08.First Repeating Character
+Read a string and print the first character, scanning from left to right, that appears more than once in the string. If no character repeats, print No Repeating Character.
+Characters are case-sensitive. The input string contains no spaces.
+
+string=input()
+ind=False
+for i in range(0,len(string)-1):
+  for j in range(i+1,len(string)):
+    if string[i]==string[j]:
+      print(string[i])
+      ind=True
+      break
+  if ind:
+    break
+     
+    
+if ind==False:
+  print("No Repeating Character")
+------------------------------------------------------------------------------------------
+09.Remove Character
+Read a string and a character, then print the string with every occurrence of that character removed. Do not use a built-in replace() operation.
+
+n=input()
+r=input()
+for ch in n:
+  if ch == r:
+    continue
+  print(ch,end="")
+------------------------------------------------------------------------------------------
+10.String Compression
+Given a string, compress each consecutive group of identical characters by writing the character followed by the number of times it appears consecutively. Include the count even when a character appears only once.
+
+s = input()
+r = ""
+c = 1
+for i in range(len(s)):
+  if i < len(s) - 1 and s[i] == s[i + 1]:
+    c = c + 1
+  else:
+    r = r + s[i] + str(c)
+    c = 1
+print(r)
+------------------------------------------------------------------------------------------
