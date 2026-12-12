@@ -31,6 +31,21 @@ for i in li:
 03.Array Editing
 Given an array, perform exactly one operation: delete an element at a specified index, or update the element at that index with a new value. Indices are zero-based, so the first element is at index 0.
 
+size=int(input())
+li=list(map(int,input().split()))
+oplist=list(input().split())
+if oplist[0]=='D':
+  index=int(oplist[1])
+  li.pop(index)
+elif oplist[0]=='U':
+  index=int(oplist[1])
+  val=int(oplist[2])
+  li[index]=val
+  
+if len(li)==0:
+    print("EMPTY")
+else:
+  print(*li)
 ------------------------------------------------------------------------------------------
 04.List Arithmetic
 Given five integers, calculate their sum and product using a loop. Read the numbers into a list, then visit each element to update both results.
@@ -43,6 +58,109 @@ for x in li:
   product*=x
 print(total)
 print(product)
+------------------------------------------------------------------------------------------
+05.Even Odd Count
+Given a list of integers, count how many are even and how many are odd. The number 0 is considered even.
+
+s=int(input())
+a=list(map(int,input().split()))
+b=0
+j=0
+for i in a:
+  if i%2==0:
+    b+=1
+  else:
+    j+=1
+print(b,end=" ")
+print(j)
+------------------------------------------------------------------------------------------
+06.Sign Counts
+Given a list of integers, count how many are positive, how many are negative, and how many are zero.
+
+s=int(input())
+a=list(map(int,input().split()))
+b=0
+j=0
+g=0
+for i in a:
+  if i>0:
+    b+=1
+  elif i<0:
+    j+=1
+  elif i==0:
+    g+=1
+print(b,j,g)
+------------------------------------------------------------------------------------------
+07.Even and Odd
+Given a list of integers, separate the numbers into even and odd lists. Preserve the original order of the numbers within each list.
+
+s=int(input())
+a=list(map(int,input().split()))
+e=[]
+o=[]
+for i in a:
+  if i%2==0:
+    e.append(i)
+  else:
+    o.append(i)
+print("Even:",end=" ")
+if len(e)==0:
+  print("NONE")
+else:
+  print(*e)
+print("Odd:",end=" ")
+if len(o)==0:
+  print("NONE")
+else:
+  print(*o)
+------------------------------------------------------------------------------------------
+08.Count List Items
+Given a line of space-separated integers, determine how many values it contains without using the len() function. Count the items by iterating through them. An empty line represents an empty list.
+
+s=list(map(int,input().split()))
+c=0
+for i in s:
+  c+=1
+print(c)
+------------------------------------------------------------------------------------------
+09.List Extremes
+Given a list of integers, find its largest and smallest elements without using max() or min(). Scan the list to determine both values.
+
+s1=int(input())
+s=list(map(int,input().split()))
+a=sorted(s)
+print(a[s1-1],end=" ")
+print(a[0])
+------------------------------------------------------------------------------------------
+10.Second Largest
+Given a list of integers, find its second-largest distinct value without using any sorting function. If the list contains fewer than two distinct values, output NONE.
+
+s1=int(input())
+s=list(map(int,input().split()))
+f1=set(s)
+f=list(f1)
+l=len(f)-2
+if len(f)==1:
+  print("NONE")
+else:
+  for i in range(len(f)):
+    for j in range(i+1,len(f)):
+      if f[i]>f[j]:
+        f[i], f[j] = f[j], f[i]
+  print(f[l])
+------------------------------------------------------------------------------------------
+11.Manual Reversal
+Given a list of integers, print its elements in reverse order. Do not use a built-in reverse() method or slicing to reverse the list; rearrange or access the elements manually.
+
+s1=int(input())
+s=list(map(int,input().split()))
+start=0
+end=s1-1
+while(start<end):
+  s[start],s[end]=s[end],s[start]
+  start+=1
+  end-=1
+print(*s)
 ------------------------------------------------------------------------------------------
 12.Merge Lists
 Given two lists of integers, create a new list containing all elements of the first list followed by all elements of the second list. Preserve the order of the elements. Do not use extend(); add the elements individually, for example by appending them in a loop.
@@ -60,4 +178,34 @@ for i in ln1:
 for i in ln2:
   ln3.append(i)
 print(*ln3)
+------------------------------------------------------------------------------------------
+13.Remove Elements
+Given a list of integers and a target integer, remove every occurrence of the target while keeping the remaining elements in their original order.
+
+size=int(input())
+li=list(map(int,input().split()))
+element=int(input())
+list2=[]
+for i in li:
+  if element!=i:
+    list2.append(i)
+print(*list2)
+------------------------------------------------------------------------------------------
+14.Number Split
+Given a list of integers, separate the positive numbers from the negative numbers. Keep the original order within each group. Ignore zeros.
+
+n = int(input())
+a = list(map(int, input().split()))
+
+p = []
+n = []
+
+for i in a:
+  if i >0:
+    p.append(i)
+  elif i < 0:
+    n.append(i)
+
+print(*p)
+print(*n)
 ------------------------------------------------------------------------------------------
